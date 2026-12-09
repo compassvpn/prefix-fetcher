@@ -73,12 +73,12 @@ var ExcludedASNs = map[string][]int{
 		24429,  // Alibaba (Taobao): Alibaba CDN outside mainland China
 		45102,  // Alibaba (US) Technology: Alibaba Cloud outside mainland China
 		63648,  // Didi (Beijing Xiaoju): US space with only foreign upstreams
-		132203, // Tencent: Tencent Cloud outside mainland China
+		132203, // Tencent Global: mostly outside mainland China, with a few ranges inside
 		142111, // Zhejiang Aiyun: announces foreign prefixes
 		153726, // Shanghai Huiduan Technology: Hong Kong and US space
 	},
 	"RU": {
-		41745,  // Ilia Baikov (Fortis): hosting in Finland, the Netherlands, Sweden, and France
+		41745,  // Ilia Baikov (Fortis): hosting mostly outside Russia, with a few ranges inside
 		210644, // Aeza Group: hosting in Sweden, the Netherlands, Germany, and Finland
 	},
 }
