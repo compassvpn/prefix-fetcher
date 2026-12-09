@@ -66,6 +66,16 @@ var CountryToRIR = map[string]RIR{
 	"RU": RIPE_NCC,
 }
 
+// ASNs registered in a country that mostly announce space abroad, such as a
+// cloud provider's overseas network. They are left out of that country's list.
+var ExcludedASNs = map[string][]int{
+	"CN": {
+		45102,  // Alibaba (US) Technology: Alibaba Cloud outside mainland China
+		132203, // Tencent: Tencent Cloud outside mainland China
+		142111, // Zhejiang Aiyun: announces foreign prefixes
+	},
+}
+
 func NewMultiRIRASNFetcher() *MultiRIRASNFetcher {
 	return &MultiRIRASNFetcher{
 		httpClient: &http.Client{
@@ -118,6 +128,10 @@ func (f *MultiRIRASNFetcher) FetchASNsForCountries(countryCodes []string) (map[s
 		// which would otherwise be published and prune known-good releases.
 		if primary, hasPrimary := CountryToRIR[cc]; hasPrimary && !fetched[primary] {
 			return nil, fmt.Errorf("primary RIR %s for %s could not be fetched after retries; aborting to avoid publishing incomplete data", primary.Name, cc)
+		}
+
+		for _, asn := range ExcludedASNs[cc] {
+			delete(asnSets[cc], asn)
 		}
 
 		asns := make([]int, 0, len(asnSets[cc]))
