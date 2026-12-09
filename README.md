@@ -105,7 +105,7 @@ The tool generates country-specific prefix files:
    - **China**: Primary coverage from APNIC, with additional checks across all RIRs
    - **Russia**: Primary coverage from RIPE NCC, with additional checks across all RIRs
 2. **Downloads BGP Data**: Fetches the complete BGP routing table from bgp.tools
-3. **Filters by ASN**: Keeps only prefixes from the dynamically fetched ASN lists
+3. **Filters by ASN**: Keeps only prefixes from the dynamically fetched ASN lists, minus a short skip list (`ExcludedASNs` in `fetch/asn_delegated.go`) of ASNs that mostly announce space abroad
 4. **Processes IPv4**: Converts IPv4 prefixes to /24 blocks for consistency
 5. **Processes IPv6**: Aggregates IPv6 prefixes into the minimal set with identical coverage (no IPs added or removed)
 6. **Sorts and Saves**: Outputs clean, sorted prefix lists to text files
